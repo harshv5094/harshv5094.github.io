@@ -1,0 +1,18 @@
+{{- $index := slice -}}
+{{- range where site.RegularPages "Section" "in" (slice "posts" "pages") -}}
+  {{- if not .Params.unlisted -}}
+    {{- $date := "" -}}
+    {{- if not .Date.IsZero -}}
+      {{- $date = .Date.Format "2006-01-02" -}}
+    {{- end -}}
+    {{- $index = $index | append (dict
+      "title" .Title
+      "permalink" .RelPermalink
+      "section" .Section
+      "date" $date
+      "summary" (.Summary | plainify | htmlUnescape | chomp)
+      "content" (.Plain | htmlUnescape | chomp)
+    ) -}}
+  {{- end -}}
+{{- end -}}
+{{- $index | jsonify -}}

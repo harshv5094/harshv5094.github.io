@@ -1,0 +1,7 @@
+{{ define "main" }}
+{{ $pages := .Pages }}
+{{ if eq .Kind "section" }}
+  {{ $pages = .RegularPagesRecursive }}
+{{ end }}
+{{ partial "entry-list.html" ($pages.ByDate.Reverse) }}
+{{ end }}

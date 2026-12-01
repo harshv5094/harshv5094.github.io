@@ -1,0 +1,28 @@
+{{- $page := . -}}
+<header class="site-header">
+  <div class="site-title">
+    <a class="h-card p-name u-url" href="{{ site.Home.RelPermalink }}">{{ with site.Params.author.name }}{{ . }}{{ else }}{{ site.Title }}{{ end }}</a>
+    {{ if .IsHome }}
+      {{ with or site.Params.tagline site.Params.author.description }}<p class="site-tagline">{{ . }}</p>{{ end }}
+    {{ end }}
+  </div>
+  <div class="site-tools">
+    <nav class="site-nav" aria-label="Main">
+      {{- range site.Menus.main }}
+        {{- $url := .URL | relURL | strings.TrimSuffix "/" }}
+        {{- $here := $page.RelPermalink | strings.TrimSuffix "/" }}
+        {{- $current := or (eq $url $here) (and (eq $url "") (eq $page.Section "posts")) }}
+        <a href="{{ .URL | relURL }}"{{ if $current }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{- end }}
+    </nav>
+    {{- /* The dropdown is driven by assets/js/search.js; without JavaScript the
+           form submits to the results page. */}}
+    <form class="search-form" role="search" action="{{ "search/" | relURL }}" method="GET" accept-charset="UTF-8">
+      <label class="search-input">
+        <span class="visually-hidden">Search</span>
+        <input type="search" name="q" placeholder="Search" autocomplete="off" autocapitalize="off" required>
+      </label>
+      <ul class="search-results" style="display: none"></ul>
+    </form>
+  </div>
+</header>

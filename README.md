@@ -1,19 +1,23 @@
 # My Website
 
-This is just a static website using [hugo](https://gohugo.io) and [hugo awesome blog](https://github.com/hugo-sid/hugo-blog-awesome)
+Personal static website built with [Hugo](https://gohugo.io). The layout is
+self-contained in this repository — there is no external theme or submodule.
 
-## Clonning this repo with submodule
+The design is adapted from [gpanders.com](https://gpanders.com) (MIT), uses the
+[Gruvbox](https://github.com/morhetz/gruvbox) color palette, and is set in
+[Maple Mono](https://fontsource.org/fonts/maple-mono). See [NOTICE](NOTICE) for
+third-party attribution.
 
-Here are some commands for me, if I want to clone this repo (In case I forgot which command was it).
-
-### `https`
-
-```bash
-git clone --recurse-submodules https://github.com/harshv5094/harshv5094.github.io website/
-```
-
-### ssh
+## Local development
 
 ```bash
-git clone --recurse-submodules git@github.com:harshv5094/harshv5094.github.io website/
+hugo server
 ```
+
+Build the production site:
+
+```bash
+hugo --gc --minify
+```
+
+The generated site is written to `public/`.
