@@ -9,7 +9,9 @@ exclude_from_rss: true
 url: /contact/
 ---
 
-I'm mostly offline, but I popup sometimes in social media, just click available url in footer to visit my profile. If you want to have a personal conversation, I'm available through my email id.
+I'm mostly offline, but you can still visit me on my social media from below. If you want to have a personal conversation, I'm available through my email id.
+
+[Bluesky](https://bsky.app/profile/harshv5094.bsky.social) :: [GitHub](https://github.com/harshv5094)
 
 - [harshv5094@gmail.com](mailto:harshv5094@gmail.com)
 
