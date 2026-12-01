@@ -1,7 +1,6 @@
 ---
 title: About
 description: "Here you get to know who I am"
-draft: false
 toc: false
 tocOpen: false
 author: Harsh Vyapari

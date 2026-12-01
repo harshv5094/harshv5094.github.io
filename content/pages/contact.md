@@ -1,7 +1,6 @@
 ---
 title: Contact
 description: "Here are my contact information"
-draft: false
 toc: false
 tocOpen: false
 author: Harsh Vyapari

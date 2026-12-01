@@ -1,11 +1,8 @@
 ---
-title: 'My First Open Source Contribution'
+title: "My First Open Source Contribution"
 date: 2026-06-05
-draft: false
 description: So as my first blog post, I'm talking about my first Open Source Contribution I've ever did.
-tocOpen: false
 toc: true
-isStarred: false
 ---
 
 Never thought, I'm really gonna write a blog post this soon. Actually, I was busy with contributing some changes to this website template, you can see them [here](https://github.com/hugo-sid/hugo-blog-awesome/pulls?q=is%3Apr+author%3Aharshv5094). The feeling of contributing to new projects makes me feel good about myself and also I love the thank you messages I get from the maintainer/owner.
@@ -43,6 +40,7 @@ The biggest lesson I want you to take from my story is that, sometimes, you need
 It also made me appreciate the works of maintainers, who voluntarily handles both the projects and their life simultaneously. It made me very considerate, that I should only make meaningful changes, which takes less time of them.
 
 ---
+
 So, we've reached the conclusion of this blog, thanks for taking your time reading my yapping, and you can mail me to give me some feedbacks, I'd love to hear it.
 
 ~ Harsh Vyapari ✌️
