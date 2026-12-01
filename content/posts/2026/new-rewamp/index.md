@@ -1,11 +1,8 @@
 ---
 title: "New Rewamp"
 date: 2026-12-01T08:32:20+05:30
-draft: false
 description: So, why did I rewamped this website
-tocOpen: true
 toc: true
-isStarred: false
 ---
 
 So, again I've rewamped my website 😫, (why do I have this useless ridiculous impulse, ughhhhhhhhhhhhh).

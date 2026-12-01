@@ -1,11 +1,8 @@
 ---
 title: "Rewriting My Neovim Setup"
 date: 2026-11-15T08:36:17+05:30
-draft: false
 description: So in this blog, I'm talking about why and how I rewritted my entire neovim setup again after using lazyvim for more than 2 years
-tocOpen: false
 toc: true
-isStarred: false
 ---
 
 > **EDIT:** Made some new changes since I last time wrote this blog
