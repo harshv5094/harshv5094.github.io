@@ -1,0 +1,12 @@
+{{ define "main" }}
+<article class="h-entry post">
+  <header class="post-header">
+    <time class="dt-published" datetime="{{ .PublishDate.Format "2006-01-02T15:04:05Z07:00" }}">{{ .PublishDate.Format "2006-01-02" }}</time>
+    <h1 class="p-name"><a class="u-url u-uid" href="{{ .RelPermalink }}" rel="bookmark">{{ .Title }}</a></h1>
+  </header>
+  {{ partial "toc.html" . }}
+  <div class="e-content">
+    {{ .Content }}
+  </div>
+</article>
+{{ end }}
