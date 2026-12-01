@@ -1,0 +1,49 @@
+name: Cleanup old deployments
+
+on:
+  schedule:
+    # Run every day at 02:00 UTC
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  deployments: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Keep only the last 5 deployments
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          repo="${{ github.repository }}"
+          environment="github-pages"
+          keep=5
+
+          # Fetch deployment IDs sorted by creation date (newest first).
+          # GitHub Pages deployments live under the "github-pages" environment.
+          mapfile -t deployments < <(
+            gh api \
+              -H "Accept: application/vnd.github+json" \
+              "/repos/${repo}/deployments" \
+              -f environment="${environment}" \
+              --jq 'sort_by(.created_at) | reverse | .[].id'
+          )
+
+          total="${#deployments[@]}"
+          echo "Found ${total} deployment(s) in environment '${environment}'"
+
+          if [ "${total}" -le "${keep}" ]; then
+            echo "Nothing to delete (keeping all ${total} deployment(s))."
+            exit 0
+          fi
+
+          for id in "${deployments[@]:${keep}}"; do
+            echo "Deleting deployment ${id}..."
+            gh api -X DELETE "/repos/${repo}/deployments/${id}"
+          done
+
+          echo "Done. Kept the last ${keep} deployment(s), deleted $((total - keep))."
