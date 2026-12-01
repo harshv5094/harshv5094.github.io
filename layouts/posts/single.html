@@ -8,5 +8,8 @@
   <div class="e-content">
     {{ .Content }}
   </div>
+  {{ if ne .Params.comments false }}
+    {{ partial "comments.html" . }}
+  {{ end }}
 </article>
 {{ end }}

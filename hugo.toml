@@ -54,6 +54,21 @@ weight = 30
 description = "A small time open source contributor and a full time anime lover."
 mainSections = ['posts']
 
+# Comments are stored as GitHub Discussions and rendered by giscus.
+# Values below come from https://giscus.app.
+[params.giscus]
+repo = "harshv5094/harshv5094.github.io"
+repo_id = "R_kgDOSvsMGg"
+category = "Comments"
+category_id = "DIC_kwDOSvsMGs4DMXJa"
+mapping = "pathname"
+strict = true
+reactions_enabled = true
+emit_metadata = false
+input_position = "bottom"
+lang = "en"
+loading = "lazy"
+
 [params.author]
 name = "Harsh Vyapari"
 email = "harshv5094@gmail.com"

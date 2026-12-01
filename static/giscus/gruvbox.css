@@ -1,0 +1,72 @@
+/*
+ * giscus theme for this site.
+ *
+ * The imported stylesheet supplies giscus's built-in Gruvbox palette and its
+ * automatic light/dark switch. The rules below only adjust typography, since
+ * iframe content does not inherit the parent page's fonts.
+ *
+ * giscus and its Gruvbox theme are MIT-licensed; see NOTICE.
+ */
+
+@import url("https://giscus.app/themes/gruvbox.css");
+
+/* Maple Mono, loaded from Fontsource's jsDelivr CDN. */
+@font-face {
+  font-family: 'Maple Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(https://cdn.jsdelivr.net/fontsource/fonts/maple-mono@5.3.0/latin-400-normal.woff2) format('woff2'),
+    url(https://cdn.jsdelivr.net/fontsource/fonts/maple-mono@5.3.0/latin-400-normal.woff) format('woff');
+}
+
+@font-face {
+  font-family: 'Maple Mono';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(https://cdn.jsdelivr.net/fontsource/fonts/maple-mono@5.3.0/latin-400-italic.woff2) format('woff2'),
+    url(https://cdn.jsdelivr.net/fontsource/fonts/maple-mono@5.3.0/latin-400-italic.woff) format('woff');
+}
+
+@font-face {
+  font-family: 'Maple Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(https://cdn.jsdelivr.net/fontsource/fonts/maple-mono@5.3.0/latin-600-normal.woff2) format('woff2'),
+    url(https://cdn.jsdelivr.net/fontsource/fonts/maple-mono@5.3.0/latin-600-normal.woff) format('woff');
+}
+
+@font-face {
+  font-family: 'Maple Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(https://cdn.jsdelivr.net/fontsource/fonts/maple-mono@5.3.0/latin-700-normal.woff2) format('woff2'),
+    url(https://cdn.jsdelivr.net/fontsource/fonts/maple-mono@5.3.0/latin-700-normal.woff) format('woff');
+}
+
+main,
+main button,
+main input,
+main textarea,
+main select,
+main pre,
+main code,
+main kbd,
+main samp {
+  font-family: 'Maple Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace !important;
+}
+
+main pre,
+main code,
+main kbd,
+main samp {
+  font-variant-ligatures: none;
+}
+
+main {
+  font-size: 15px;
+  line-height: 1.6;
+}

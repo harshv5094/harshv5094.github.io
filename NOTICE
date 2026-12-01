@@ -31,3 +31,12 @@ Maple Mono is Copyright 2022 The Maple Mono Project Authors and is licensed
 under the SIL Open Font License 1.1:
 
   https://github.com/subframe7536/maple-font
+
+Comments are powered by giscus and use its Gruvbox theme, both licensed under
+the MIT License:
+
+  https://github.com/giscus/giscus
+
+The Gruvbox theme is adapted from Pavel Pertsev's Gruvbox theme (MIT):
+
+  https://github.com/morhetz/gruvbox

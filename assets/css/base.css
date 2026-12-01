@@ -345,6 +345,37 @@ img, video {
   color: inherit;
 }
 
+/* Comments (giscus, layouts/partials/comments.html) */
+
+.comments {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+}
+
+.comments > h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.comments .giscus,
+.comments iframe {
+  width: 100%;
+}
+
+.comments iframe {
+  border: 0;
+}
+
+@media (max-width: 600px) {
+  .comments {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+  }
+}
+
 /* Long-form body text: posts, About, Contact */
 
 .e-content {
