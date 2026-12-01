@@ -1,11 +1,8 @@
 ---
-title: 'Why I Decided to Move to Hugo'
+title: "Why I Decided to Move to Hugo"
 date: 2026-06-02T21:57:26+05:30
-draft: false
 description: Here I'm explaining why I decided to move to hugo
 toc: true
-tocOpen: false
-isStarred: false
 ---
 
 ## So, Why am I doing this?
