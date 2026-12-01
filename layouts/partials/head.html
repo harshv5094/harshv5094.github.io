@@ -1,0 +1,62 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fbf1c7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#282828" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<meta name="msapplication-config" content="{{ "browserconfig.xml" | relURL }}">
+
+{{ with .Description }}
+  <meta name="description" content="{{ . }}">
+{{ else }}
+  {{ if .IsPage }}
+    <meta name="description" content="{{ .Summary | plainify | htmlUnescape | chomp }}">
+  {{ else }}
+    {{ with site.Params.description }}
+      <meta name="description" content="{{ . }}">
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{ hugo.Generator }}
+
+<title>
+  {{- if eq .Title site.Title -}}
+    {{ .Title }}
+  {{- else -}}
+    {{ with .Title }}{{ . }} | {{ end }}{{ site.Title }}
+  {{- end -}}
+</title>
+
+<link rel="canonical" href="{{ .Permalink }}">
+
+{{ range .AlternativeOutputFormats }}
+  {{ printf "<link rel=%q type=%q href=%q title=%q>" .Rel .MediaType.Type .Permalink $.Site.Title | safeHTML }}
+{{ end }}
+
+{{/* Favicons */}}
+<link rel="apple-touch-icon" sizes="180x180" href="{{ "apple-touch-icon.png" | relURL }}">
+<link rel="apple-touch-icon-precomposed" sizes="180x180" href="{{ "apple-touch-icon-precomposed.png" | relURL }}">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-32x32.png" | relURL }}">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ "favicon-16x16.png" | relURL }}">
+<link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
+<link rel="mask-icon" href="{{ "safari-pinned-tab.svg" | relURL }}" color="#076678">
+<link rel="shortcut icon" href="{{ "favicon.ico" | relURL }}">
+<link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
+
+{{/* Fonts are served from Fontsource's jsDelivr CDN. */}}
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+
+{{ $fonts := resources.Get "css/fonts.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $fonts.RelPermalink }}" integrity="{{ $fonts.Data.Integrity }}" crossorigin="anonymous">
+
+{{ $syntaxLight := resources.Get "css/syntax-light.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $syntaxLight.RelPermalink }}" media="(prefers-color-scheme: light)" integrity="{{ $syntaxLight.Data.Integrity }}" crossorigin="anonymous">
+
+{{ $syntaxDark := resources.Get "css/syntax-dark.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $syntaxDark.RelPermalink }}" media="(prefers-color-scheme: dark)" integrity="{{ $syntaxDark.Data.Integrity }}" crossorigin="anonymous">
+
+{{ $base := resources.Get "css/base.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $base.RelPermalink }}" integrity="{{ $base.Data.Integrity }}" crossorigin="anonymous">
+
+{{ $search := resources.Get "js/search.js" | resources.ExecuteAsTemplate "js/search.js" . | minify | fingerprint }}
+<script defer src="{{ $search.RelPermalink }}" integrity="{{ $search.Data.Integrity }}" crossorigin="anonymous"></script>
