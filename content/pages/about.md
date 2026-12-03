@@ -30,6 +30,7 @@ I love **Japanese animation** movies so much, with **Studio Ghibli** films being
 - _**The Wind Rises**_
 - _**Spirited Away**_
 - _**Whisper of the heart**_
+- **Kiki's Delivery Service**
 
 I'm also an avid music lover. Here are some of my favorite artist.
 
