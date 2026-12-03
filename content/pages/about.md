@@ -31,6 +31,7 @@ I love **Japanese animation** movies so much, with **Studio Ghibli** films being
 - _**Spirited Away**_
 - _**Whisper of the heart**_
 - **Kiki's Delivery Service**
+- _**Castle in the Sky**_
 
 I'm also an avid music lover. Here are some of my favorite artist.
 
