@@ -20,6 +20,7 @@ Some of the things I've done as open source contributor is written below:
 ## My favorites
 
 > I'm gonna update this section in the future.
+> Fun Fact: **Spirited Away** was release 3 months after I was born
 
 I love **Japanese animation** movies so much, with **Studio Ghibli** films being my favorite. These are the movies I've finished watching:
 
