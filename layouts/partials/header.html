@@ -8,11 +8,46 @@
   </div>
   <div class="site-tools">
     <nav class="site-nav" aria-label="Main">
+      {{- $here := $page.RelPermalink | strings.TrimSuffix "/" }}
+      {{- $mainURLs := slice }}
       {{- range site.Menus.main }}
         {{- $url := .URL | relURL | strings.TrimSuffix "/" }}
-        {{- $here := $page.RelPermalink | strings.TrimSuffix "/" }}
+        {{- $mainURLs = $mainURLs | append $url }}
         {{- $current := or (eq $url $here) (and (eq $url "") (eq $page.Section "posts")) }}
         <a href="{{ .URL | relURL }}"{{ if $current }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{- end }}
+      {{- $more := slice }}
+      {{- $seen := dict }}
+      {{- $pagesSection := site.Params.moreMenu.pagesSection | default "pages" }}
+      {{- with site.GetPage $pagesSection }}
+        {{- range .RegularPages.ByWeight }}
+          {{- $url := .RelPermalink | strings.TrimSuffix "/" }}
+          {{- if and (not (index $seen $url)) (not (in $mainURLs $url)) }}
+            {{- $more = $more | append (dict "Name" .LinkTitle "URL" .RelPermalink) }}
+            {{- $seen = merge $seen (dict $url true) }}
+          {{- end }}
+        {{- end }}
+      {{- end }}
+      {{- range site.Params.moreMenu.sections }}
+        {{- with site.GetPage . }}
+          {{- $url := .RelPermalink | strings.TrimSuffix "/" }}
+          {{- if and (not (index $seen $url)) (not (in $mainURLs $url)) }}
+            {{- $more = $more | append (dict "Name" .LinkTitle "URL" .RelPermalink) }}
+            {{- $seen = merge $seen (dict $url true) }}
+          {{- end }}
+        {{- end }}
+      {{- end }}
+      {{- if $more }}
+        <details class="site-nav-dropdown">
+          <summary>More</summary>
+          <ul>
+            {{- range $more }}
+              {{- $url := .URL | strings.TrimSuffix "/" }}
+              {{- $current := eq $url $here }}
+              <li><a href="{{ .URL }}"{{ if $current }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+            {{- end }}
+          </ul>
+        </details>
       {{- end }}
     </nav>
     {{- /* The dropdown is driven by assets/js/search.js; without JavaScript the

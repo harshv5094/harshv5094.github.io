@@ -60,3 +60,6 @@
 
 {{ $search := resources.Get "js/search.js" | resources.ExecuteAsTemplate "js/search.js" . | minify | fingerprint }}
 <script defer src="{{ $search.RelPermalink }}" integrity="{{ $search.Data.Integrity }}" crossorigin="anonymous"></script>
+
+{{ $nav := resources.Get "js/nav.js" | minify | fingerprint }}
+<script defer src="{{ $nav.RelPermalink }}" integrity="{{ $nav.Data.Integrity }}" crossorigin="anonymous"></script>
