@@ -157,6 +157,67 @@ img, video {
   color: var(--accent);
 }
 
+/* "More" dropdown (layouts/partials/header.html, assets/js/nav.js) */
+
+.site-nav-dropdown {
+  position: relative;
+}
+
+.site-nav-dropdown > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.site-nav-dropdown > summary::-webkit-details-marker {
+  display: none;
+}
+
+.site-nav-dropdown > summary::after {
+  content: "";
+  width: 0.4rem;
+  height: 0.4rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-0.1rem) rotate(45deg);
+  transition: transform 0.15s ease;
+}
+
+.site-nav-dropdown[open] > summary::after {
+  transform: translateY(-0.1rem) rotate(225deg);
+}
+
+.site-nav-dropdown > ul {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 2;
+  min-width: 11rem;
+  margin: 0;
+  padding: 0.25rem 0;
+  list-style: none;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgb(0 0 0 / 0.12);
+}
+
+.site-nav-dropdown > ul a {
+  display: block;
+  padding: 0.35rem 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.site-nav-dropdown > ul a:hover,
+.site-nav-dropdown > ul a[aria-current="page"] {
+  color: var(--accent);
+  background: var(--field);
+  text-decoration: none;
+}
+
 /* Search box and search-as-you-type dropdown (assets/js/search.js) */
 
 .search-form {
@@ -343,6 +404,13 @@ img, video {
 
 .lastmod a {
   color: inherit;
+}
+
+/* Guestbook comments (layouts/partials/giscus.html) */
+
+.guestbook-comments {
+  margin-top: 3rem;
+  font-family: var(--font-sans);
 }
 
 /* Long-form body text: posts, About, Contact */

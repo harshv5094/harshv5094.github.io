@@ -1,0 +1,11 @@
+{{ define "main" }}
+<article class="h-entry page guestbook">
+  <header class="post-header">
+    <h1 class="p-name">{{ .Title }}</h1>
+  </header>
+  <div class="e-content">
+    {{ .Content }}
+  </div>
+  {{ partial "giscus.html" . }}
+</article>
+{{ end }}
