@@ -50,6 +50,12 @@ weight = 20
 description = "A small time open source contributor and a full time anime lover."
 mainSections = ['posts']
 
+# Dynamic "More" menu. Single pages in `pagesSection` are listed automatically;
+# each path in `sections` adds one link for that section (e.g. ['posts', 'aoc']).
+[params.moreMenu]
+pagesSection = 'pages'
+sections = []
+
 [params.author]
 name = "Harsh Vyapari"
 email = "harshv5094@gmail.com"
