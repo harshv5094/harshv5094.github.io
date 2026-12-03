@@ -54,24 +54,7 @@ mainSections = ['posts']
 # each path in `sections` adds one link for that section (e.g. ['posts', 'aoc']).
 [params.moreMenu]
 pagesSection = 'pages'
-sections = ['aoc']
-
-# Guestbook comments (https://giscus.app).
-[params.giscus]
-repo = 'harshv5094/harshv5094.github.io'
-repoId = 'R_kgDOSvsMGg'
-# GitHub currently only has a "Comments" category. Rename it to "Guestbook"
-# in Settings → Discussions (the ID stays the same), then change this value.
-category = 'Comments'
-categoryId = 'DIC_kwDOSvsMGs4DMXJa'
-mapping = 'pathname'
-strict = '0'
-reactionsEnabled = '1'
-emitMetadata = '0'
-inputPosition = 'top'
-theme = 'preferred_color_scheme'
-lang = 'en'
-loading = 'lazy'
+sections = []
 
 [params.author]
 name = "Harsh Vyapari"

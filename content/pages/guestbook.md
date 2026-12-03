@@ -1,10 +1,7 @@
 ---
 title: Guestbook
-description: "Leave a message in my guestbook"
+description: "Guestbook — work in progress"
 url: /guestbook/
-layout: guestbook
 ---
 
-Thanks for stopping by! Leave a message below — I'd love to hear from you.
-
-Comments are powered by GitHub Discussions, so you'll need a GitHub account to sign in.
+This page is a work in progress. I'm still figuring out how the guestbook should work, so check back later.

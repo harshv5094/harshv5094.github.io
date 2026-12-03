@@ -406,13 +406,6 @@ img, video {
   color: inherit;
 }
 
-/* Guestbook comments (layouts/partials/giscus.html) */
-
-.guestbook-comments {
-  margin-top: 3rem;
-  font-family: var(--font-sans);
-}
-
 /* Long-form body text: posts, About, Contact */
 
 .e-content {
