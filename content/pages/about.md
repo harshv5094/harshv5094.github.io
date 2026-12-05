@@ -17,30 +17,7 @@ Some of the things I've done as open source contributor is written below:
 - I also contributed in migration of [hugo-blog-awesome](https://github.com/hugo-sid/hugo-blog-awesome) to `v0.160.0` and above. You can see them [here](https://github.com/hugo-sid/hugo-blog-awesome/pulls?q=is%3Apr+author%3Aharshv5094)
 - Sometimes I help/suggest some changes on craftzdog's [dotfiles](https://github.com/craftzdog/dotfiles)
 
-## My favorites
-
-> I'm gonna update this section in the future.
-
-I love **Japanese animation** movies so much, with **Studio Ghibli** films being my favorite. These are the movies I've finished watching:
-
-- _**Graveyard of the Fireflies**_
-- _**Princess Mononoke**_
-- _**My Neighbor Totoro**_
-- _**Porco Rosso**_
-- _**The Wind Rises**_
-- _**Spirited Away**_
-- _**Whisper of the heart**_
-- **Kiki's Delivery Service**
-- _**Castle in the Sky**_
-- _**Howl's Moving Castle**_
-
-> Fun Fact: **Spirited Away** was release 3 months after I was born
-
-I'm also an avid music lover. Here are some of my favorite artist.
-
-- **Jpop**: _Kaze Fujii_, _Hoshino Gen_
-- **Marathi**: _Ajay Atul_
-- **Hindi Rap**: _KR$NA_
+So, I love watching movies, with animation being my favorite category, I also writes about what I watch, who I'm currently listening to in a separate page, click [here](/favorites) to get there.
 
 ## Contact
 
