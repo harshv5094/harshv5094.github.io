@@ -35,29 +35,6 @@ echo -e "** Setting up my inputrc config **"
 [[ -f $HOME/inputrc ]] && mv "$HOME/inputrc"{,.bak}
 curl https://raw.githubusercontent.com/harshv5094/dotfiles/refs/heads/main/inputrc --output "$HOME/inputrc"
 
-starship_config() {
-  while true; do
-    #shellcheck disable=SC2162
-    read -p "Do you want my starship config(Y/N): " choice
-
-    case $choice in
-    y | Y)
-      echo -e "** Setting up my starship.toml config **"
-      [[ -f $XDG_CONFIG_HOME/starship.toml ]] && mv "$XDG_CONFIG_HOME/starship.toml"{,.bak}
-      curl https://raw.githubusercontent.com/harshv5094/dotfiles/refs/heads/main/.config/starship.toml --output "$XDG_CONFIG_HOME/starship.toml"
-      return
-      ;;
-    n | N)
-      echo -e "** Skipping downloading starship.toml **"
-      return
-      ;;
-    *)
-      echo -e "** Please select Y or N **"
-      ;;
-    esac
-  done
-}
-
 git_config() {
   while true; do
     #shellcheck disable=SC2162
@@ -65,13 +42,13 @@ git_config() {
 
     case $choice in
     Y | y)
-      echo -e "** Setting up my starship.toml config **"
+      echo -e "** Setting up my git config **"
       [[ -f $HOME/.gitconfig ]] && mv "$HOME/.gitconfig"{,.bak}
       curl https://raw.githubusercontent.com/harshv5094/dotfiles/refs/heads/main/.gitconfig --output "$HOME/.gitconfig"
       return
       ;;
     N | n)
-      echo -e "** Skipping downloading starship.toml **"
+      echo -e "** Skipping downloading .gitconfig **"
       return
       ;;
     *)
@@ -82,4 +59,3 @@ git_config() {
 }
 
 git_config
-starship_config
