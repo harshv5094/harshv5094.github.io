@@ -32,13 +32,13 @@ echo -e "** Setting up my bashrc config **"
 curl https://raw.githubusercontent.com/harshv5094/dotfiles/refs/heads/main/.bashrc --output "$HOME/.bashrc"
 
 echo -e "** Setting up my inputrc config **"
-[[ -f $HOME/inputrc ]] && mv "$HOME/inputrc"{,.bak}
-curl https://raw.githubusercontent.com/harshv5094/dotfiles/refs/heads/main/inputrc --output "$HOME/inputrc"
+[[ -f $HOME/inputrc ]] && mv "$HOME/.inputrc"{,.bak}
+curl https://raw.githubusercontent.com/harshv5094/dotfiles/refs/heads/main/.inputrc --output "$HOME/.inputrc"
 
 git_config() {
   while true; do
     #shellcheck disable=SC2162
-    read -p "Do you want my starship config(Y/N): " choice
+    read -p "Do you want my git config(Y/N): " choice
 
     case $choice in
     Y | y)
