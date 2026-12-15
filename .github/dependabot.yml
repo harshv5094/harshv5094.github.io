@@ -1,6 +1,17 @@
+# Dependabot configuration
+# Docs: https://docs.github.com/code-security/dependabot/dependabot-version-updates/configuration-options-for-the-dependabot.yml-file
 version: 2
 updates:
+  # Keep the actions used in .github/workflows up to date, one PR per action.
+  # Hugo itself is not covered here: its version is pinned in hugo.yml and is
+  # bumped by the "Hugo version check" workflow instead.
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
+      day: "monday"
+      timezone: "Asia/Kolkata"
+    commit-message:
+      prefix: "ci"
+      include: "scope"
+    open-pull-requests-limit: 5

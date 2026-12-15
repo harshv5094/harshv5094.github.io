@@ -1,0 +1,75 @@
+name: Hugo version check
+
+# Dependabot cannot track the Hugo version because it is a shell variable in
+# hugo.yml rather than a package manifest. This workflow checks the latest
+# Hugo release every week and opens a PR when HUGO_VERSION is behind.
+on:
+  schedule:
+    - cron: "23 4 * * 1" # Mondays at 04:23 UTC (09:53 IST)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Compare HUGO_VERSION with the latest Hugo release
+        id: version
+        run: |
+          latest=$(curl -fsSL https://api.github.com/repos/gohugoio/hugo/releases/latest \
+            | jq -r '.tag_name' | sed 's/^v//')
+          current=$(sed -n 's/^ *HUGO_VERSION: *//p' .github/workflows/hugo.yml)
+
+          echo "Latest Hugo: ${latest}"
+          echo "Pinned Hugo: ${current}"
+
+          if [ -z "${latest}" ] || [ "${latest}" = "null" ]; then
+            echo "::error::Could not determine the latest Hugo release."
+            exit 1
+          fi
+
+          echo "latest=${latest}" >> "${GITHUB_OUTPUT}"
+          echo "current=${current}" >> "${GITHUB_OUTPUT}"
+
+          if [ "${latest}" = "${current}" ]; then
+            echo "update=false" >> "${GITHUB_OUTPUT}"
+          else
+            echo "update=true" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Bump HUGO_VERSION
+        if: steps.version.outputs.update == 'true'
+        env:
+          LATEST: ${{ steps.version.outputs.latest }}
+        run: |
+          sed -i "s/^\( *HUGO_VERSION: *\).*/\1${LATEST}/" .github/workflows/hugo.yml
+          grep -n 'HUGO_VERSION:' .github/workflows/hugo.yml
+
+      - name: Open pull request
+        if: steps.version.outputs.update == 'true'
+        uses: peter-evans/create-pull-request@v8
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: ci/hugo-${{ steps.version.outputs.latest }}
+          base: main
+          delete-branch: true
+          title: "ci(hugo): bump HUGO_VERSION to v${{ steps.version.outputs.latest }}"
+          commit-message: "ci(hugo): bump HUGO_VERSION to v${{ steps.version.outputs.latest }}"
+          body: |
+            Bumps the pinned Hugo version in `.github/workflows/hugo.yml`.
+
+            - Previous: `v${{ steps.version.outputs.current }}`
+            - Latest: `v${{ steps.version.outputs.latest }}`
+            - Release notes: https://github.com/gohugoio/hugo/releases/tag/v${{ steps.version.outputs.latest }}
+
+            Opened automatically by the [Hugo version check](../actions/workflows/hugo-version.yml) workflow.
