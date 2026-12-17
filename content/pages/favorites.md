@@ -27,7 +27,9 @@ I love **Japanese animation** movies so much, with **Studio Ghibli** films being
 I'm also an avid music lover. Here are some of my favorite artist.
 
 - **Jpop**: _Kaze Fujii_, _Hoshino Gen_
-- **Instrumental**: _Kageyama Isaku_
 - **Marathi**: _Ajay Atul_
-- **Hindi Bollywood**: _Shreya Ghoshal_, _Abhijeet_
+- **Bollywood**: _S. P. Balasubramanyam_, _Kishor Kumar_, _Mohammad Rafi_, _Lata Mangeshkar_, _Roop Kumar Rathod_ and many more.
+- **Qawalli**: _Ustad Nusrat Fateh Ali Khan_, _Zain Zohaib_
+- **Ghazal**: _Jagjit Singh_, _Ghulam Ali_
+- **Sufi**: _Wadali Brothers_
 - **Hindi Rap**: _KR$NA_
