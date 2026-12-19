@@ -90,7 +90,7 @@ The LLM model I used for this setup is `DeepSeek V4.1 Flash Free` and surprising
 
 So after doing all those changes my current setup structure looks something like this.
 
-> **EDIT:** Updated my plugin structure. Also my new plugin count is `29`
+> **EDIT:** Updated my plugin structure. Also my new plugin count is `27`
 
 ```
 init.lua                 -> entry point: enables vim.loader, sources options/autocmds/diagnostics/keymaps/pack, lists plugins for `vim.pack`
