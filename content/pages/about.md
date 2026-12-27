@@ -27,4 +27,4 @@ I'm mostly offline, but I sometimes pop up on bluesky, also you can contact me t
 
 [Bluesky](https://bsky.app/profile/harshv5094.bsky.social) :: [GitHub](https://github.com/harshv5094) :: [Email](mailto:harshv5094@gmail.com)
 
-Here is my public sign key: [`525F AC3D 751C F169 E31C 0E43 A897 C10C 48C4 E722`](https://raw.githubusercontent.com/harshv5094/harshv5094/refs/heads/main/git-sign-public.asc)
+Here is my public sign key: [`525F AC3D 751C F169 E31C 0E43 A897 C10C 48C4 E722`](https://raw.githubusercontent.com/harshv5094/harshv5094/refs/heads/main/gpg-sign-public.asc)
