@@ -3,8 +3,7 @@
 version: 2
 updates:
   # Keep the actions used in .github/workflows up to date, one PR per action.
-  # Hugo itself is not covered here: its version is pinned in hugo.yml and is
-  # bumped by the "Hugo version check" workflow instead.
+  # Hugo itself is pinned as HUGO_VERSION in hugo.yml and bumped manually.
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
