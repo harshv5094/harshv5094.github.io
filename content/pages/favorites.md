@@ -5,8 +5,6 @@ exclude_from_rss: true
 url: /favorites/
 ---
 
-So, in this page, I only talk about my favorite movies I've finished watching or music artist I'm currently into.
-
 ## Movies
 
 I love **Japanese animation** movies so much, with **Studio Ghibli** films being my favorite. These are the movies I've finished watching
