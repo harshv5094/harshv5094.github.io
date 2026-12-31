@@ -17,7 +17,7 @@ Some of the things I've done as open source contributor is written below:
 - I also contributed in migration of [hugo-blog-awesome](https://github.com/hugo-sid/hugo-blog-awesome) to `v0.160.0` and above. You can see them [here](https://github.com/hugo-sid/hugo-blog-awesome/pulls?q=is%3Apr+author%3Aharshv5094)
 - Sometimes I help/suggest some changes on craftzdog's [dotfiles](https://github.com/craftzdog/dotfiles)
 
-So, I love watching movies, with animation being my favorite category, I also writes about what I watch, who I'm currently listening to in a separate page, click [here](/favorites) to get there.
+So, I love watching movies, with animation being my favorite category, I also write about what I watch, who I'm currently listening to in a separate [page](/favorites).
 
 ## Contact
 
