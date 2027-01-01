@@ -3,7 +3,6 @@
 # pkg-search: a package search script on the distro's website
 # Version: v1.0.0
 # Author: Harsh Vyapari <@harshv5094>
-# LICENSE: MIT License
 
 TYPE=$1
 PACKAGE=$2
@@ -32,9 +31,6 @@ ______ _   _______   _____                     _
                                                      
                                                      
 EOF
-
-printf "%b\n" "Searching for $PACKAGE..."
-sleep 1s
 
 case "$TYPE" in
 --aur)
